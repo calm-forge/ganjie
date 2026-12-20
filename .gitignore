@@ -1,0 +1,45 @@
+# Gradle & Android Build
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Keystores & Signing
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+
+# Android Studio / IntelliJ / VS Code
+.idea/
+*.iml
+.vscode/
+
+# iOS / Xcode Build & User Data
+ios/build/
+ios/dist/
+ios/DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcuserstate
+xcuserdata/
+
+# OS & Temp
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.swp
+*~

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>甘节 · 玉包金 App 图标多配色桌面预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #F4F3EF;
+      color: #1C1B18;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+    p.sub { margin: 4px 0 0; font-size: 13px; color: #76736B; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid rgba(28, 27, 24, 0.14);
+      background: #FFFFFF;
+      color: #1C1B18;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button.active { background: #1C1B18; color: #FAF9F6; border-color: #1C1B18; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid rgba(28, 27, 24, 0.08);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-box {
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 220ms ease;
+      background: linear-gradient(145deg, #EAE8E1, #DFDCD2);
+    }
+    body.wall-dark .hero-box {
+      background: linear-gradient(145deg, #1E2125, #101215);
+    }
+    .icon-img {
+      display: block;
+      object-fit: cover;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: border-radius 180ms ease;
+    }
+    .shape-ios .icon-img { border-radius: 22.5%; }
+    .shape-circle .icon-img { border-radius: 50%; }
+    .shape-square .icon-img { border-radius: 4px; }
+    .sizes {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #F6F5F1;
+    }
+    body.wall-dark .sizes { background: #191B1E; }
+    .sz-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .sz-item span { font-size: 11px; color: #76736B; font-variant-numeric: tabular-nums; }
+    body.wall-dark .sz-item span { color: #979A9E; }
+    .title { font-size: 14px; font-weight: 600; margin: 0; }
+    .desc { font-size: 12px; color: #76736B; line-height: 1.55; margin: 4px 0 0; }
+    .home-bar {
+      margin-top: 24px;
+      border-radius: 28px;
+      padding: 28px 24px;
+      background: linear-gradient(135deg, #DDE4DE 0%, #EFECE4 55%, #D9CFC1 100%);
+      transition: background 220ms ease;
+    }
+    body.wall-dark .home-bar {
+      background: linear-gradient(135deg, #141918 0%, #1C2024 55%, #111316 100%);
+    }
+    .home-row {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .app-slot { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+    .app-slot .label { font-size: 12px; font-weight: 500; color: #1C1B18; }
+    .app-slot .tag { font-size: 11px; color: #76736B; }
+    body.wall-dark .app-slot .label { color: #F0EFEA; }
+    body.wall-dark .app-slot .tag { color: #979A9E; }
+  </style>
+</head>
+<body class="shape-ios">
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>甘节 ·「玉包金 · 甘节金币」非黑底色实景预览</h1>
+        <p class="sub">1024 × 1024 高清 PNG · 对比宣纸暖杏、宋韵天青、故宫朱砂与松烟碧绿 4 款配色</p>
+      </div>
+      <div class="controls">
+        <button type="button" class="active" data-shape="shape-ios">iOS 圆角矩形</button>
+        <button type="button" data-shape="shape-circle">Android 圆形</button>
+        <button type="button" data-shape="shape-square">原始满画幅</button>
+        <button type="button" id="toggle-wall">切换深色壁纸</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <div class="hero-box">
+          <img class="icon-img" src="icon-v4-cream.png" alt="宣纸暖杏" width="136" height="136" />
+        </div>
+        <div>
+          <h2 class="title">配色 1 · 宣纸暖杏（浅色推荐）</h2>
+          <p class="desc">温润米白素纸衬托翡翠青玉整环与珠边甘节金币，清雅通透，最契合素笺极简调性。</p>
+        </div>
+        <div class="sizes">
+          <div class="sz-item"><img class="icon-img" src="icon-v4-cream.png" width="56" height="56" alt="" /><span>60pt</span></div>
+          <div class="sz-item"><img class="icon-img" src="icon-v4-cream.png" width="38" height="38" alt="" /><span>40pt</span></div>
+          <div class="sz-item"><img class="icon-img" src="icon-v4-cream.png" width="28" height="28" alt="" /><span>29pt</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-box">
+          <img class="icon-img" src="icon-v4-ruware.png" alt="宋韵天青" width="136" height="136" />
+        </div>
+        <div>
+          <h2 class="title">配色 2 · 宋韵天青（彩色推荐）</h2>
+          <p class="desc">烟雨雾岚黛青底色，同时精准托出羊脂白玉、翡翠青玉与 24K 香槟金的温润光泽。</p>
+        </div>
+        <div class="sizes">
+          <div class="sz-item"><img class="icon-img" src="icon-v4-ruware.png" width="56" height="56" alt="" /><span>60pt</span></div>
+          <div class="sz-item"><img class="icon-img" src="icon-v4-ruware.png" width="38" height="38" alt="" /><span>40pt</span></div>
+          <div class="sz-item"><img class="icon-img" src="icon-v4-ruware.png" width="28" height="28" alt="" /><span>29pt</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-box">
+          <img class="icon-img" src="icon-v4-cinnabar.png" alt="故宫朱砂" width="136" height="136" />
+        </div>
+        <div>
+          <h2 class="title">配色 3 · 故宫朱砂</h2>
+          <p class="desc">温润哑光陶土朱砂底配白玉、青玉与鎏金金币，经典东方礼器配色，桌面一眼锁定。</p>
+        </div>
+        <div class="sizes">
+          <div class="sz-item"><img class="icon-img" src="icon-v4-cinnabar.png" width="56" height="56" alt="" /><span>60pt</span></div>
+          <div class="sz-item"><img class="icon-img" src="icon-v4-cinnabar.png" width="38" height="38" alt="" /><span>40pt</span></div>
+          <div class="sz-item"><img class="icon-img" src="icon-v4-cinnabar.png" width="28" height="28" alt="" /><span>29pt</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero-box">
+          <img class="icon-img" src="icon-v4-emerald.png" alt="松烟碧绿" width="136" height="136" />
+        </div>
+        <div>
+          <h2 class="title">配色 4 · 松烟碧绿</h2>
+          <p class="desc">深邃静谧的松柏宝石绿丝绒底色，与竹青 App 主题浑然一体，玉石与黄金更显剔透。</p>
+        </div>
+        <div class="sizes">
+          <div class="sz-item"><img class="icon-img" src="icon-v4-emerald.png" width="56" height="56" alt="" /><span>60pt</span></div>
+          <div class="sz-item"><img class="icon-img" src="icon-v4-emerald.png" width="38" height="38" alt="" /><span>40pt</span></div>
+          <div class="sz-item"><img class="icon-img" src="icon-v4-emerald.png" width="28" height="28" alt="" /><span>29pt</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-bar">
+      <div class="home-row">
+        <div class="app-slot">
+          <img class="icon-img" src="icon-v4-cream.png" width="64" height="64" alt="" />
+          <span class="label">甘节</span>
+          <span class="tag">宣纸暖杏</span>
+        </div>
+        <div class="app-slot">
+          <img class="icon-img" src="icon-v4-ruware.png" width="64" height="64" alt="" />
+          <span class="label">甘节</span>
+          <span class="tag">宋韵天青</span>
+        </div>
+        <div class="app-slot">
+          <img class="icon-img" src="icon-v4-cinnabar.png" width="64" height="64" alt="" />
+          <span class="label">甘节</span>
+          <span class="tag">故宫朱砂</span>
+        </div>
+        <div class="app-slot">
+          <img class="icon-img" src="icon-v4-emerald.png" width="64" height="64" alt="" />
+          <span class="label">甘节</span>
+          <span class="tag">松烟碧绿</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const shapeBtns = document.querySelectorAll('[data-shape]');
+    shapeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.body.classList.remove('shape-ios', 'shape-circle', 'shape-square');
+        document.body.classList.add(btn.getAttribute('data-shape'));
+        shapeBtns.forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+    const wallBtn = document.getElementById('toggle-wall');
+    wallBtn.addEventListener('click', () => {
+      const dark = document.body.classList.toggle('wall-dark');
+      wallBtn.classList.toggle('active', dark);
+      wallBtn.textContent = dark ? '切换浅色壁纸' : '切换深色壁纸';
+    });
+  </script>
+</body>
+</html>

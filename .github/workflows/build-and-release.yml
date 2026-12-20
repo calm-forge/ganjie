@@ -1,0 +1,190 @@
+name: Build and Release (Android & iOS)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v2.0.0)'
+        required: false
+        default: 'v2.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Resolve version tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.tag }}" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="v2.0.0"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run unit tests and build Android APK
+        run: ./gradlew testDebugUnitTest assembleDebug --no-daemon --stacktrace
+
+      - name: Package Android APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/Ganjie-${{ steps.meta.outputs.tag }}-android.apk"
+          ls -lh dist/
+
+      - name: Upload Android Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ganjie-Android-APK
+          path: dist/Ganjie-*-android.apk
+          retention-days: 30
+
+  build-ios:
+    name: Build iOS IPA
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve version tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.tag }}" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="v2.0.0"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Select Xcode and show version
+        run: xcodebuild -version
+
+      - name: Run Unit Tests on iOS Simulator
+        run: |
+          SIM_ID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)['devices']
+          for runtime, devs in sorted(data.items(), reverse=True):
+              if 'iOS' not in runtime: continue
+              for d in devs:
+                  if d.get('isAvailable') and 'iPhone' in d.get('name', ''):
+                      print(d['udid'])
+                      sys.exit(0)
+          ")
+          echo "Using simulator UDID: $SIM_ID"
+          xcodebuild \
+            -project ios/Ganjie.xcodeproj \
+            -scheme Ganjie \
+            -destination "platform=iOS Simulator,id=$SIM_ID" \
+            test
+
+      - name: Build Unsigned Release App (iphoneos)
+        run: |
+          xcodebuild \
+            -project ios/Ganjie.xcodeproj \
+            -scheme Ganjie \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ios/build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package iOS IPA
+        run: |
+          mkdir -p ios/dist/Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/Ganjie.app ios/dist/Payload/
+          cd ios/dist
+          zip -qry "Ganjie-${{ steps.meta.outputs.tag }}-ios-unsigned.ipa" Payload
+          ls -lh "Ganjie-${{ steps.meta.outputs.tag }}-ios-unsigned.ipa"
+
+      - name: Upload iOS Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ganjie-iOS-IPA
+          path: ios/dist/Ganjie-*-ios-unsigned.ipa
+          retention-days: 30
+
+  release:
+    name: Publish GitHub Release
+    needs: [build-android, build-ios]
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve version tag
+        id: meta
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ -n "${{ github.event.inputs.tag }}" ]; then
+            TAG="${{ github.event.inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: Ganjie-Android-APK
+          path: release-assets
+
+      - name: Download iOS IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: Ganjie-iOS-IPA
+          path: release-assets
+
+      - name: List Release Assets
+        run: ls -lh release-assets
+
+      - name: Create or Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: 甘节 Ganjie ${{ steps.meta.outputs.tag }}
+          files: release-assets/*
+          make_latest: 'true'
+          body: |
+            ## 甘节极简记账 ${{ steps.meta.outputs.tag }}（Android & iOS）
+
+            ### 下载说明
+            - **Android**：下载 `Ganjie-${{ steps.meta.outputs.tag }}-android.apk`，在手机上直接安装即可使用（最低 Android 8.0 / API 26）。
+            - **iOS**：下载 `Ganjie-${{ steps.meta.outputs.tag }}-ios-unsigned.ipa`（未签名安装包，最低 iOS 16.0），可通过 **SideStore**（配合快捷指令自动化可实现脱离电脑自动续签）、**AltStore** 或 **Sideloadly** 自签安装到 iPhone。
+
+            ### 特性
+            - 明细 / 自定义范围汇总 / 账户与多账本共享三大核心模块
+            - 素笺 / 留白 / 墨韵三套主题配色
+            - 59 枚自定义矢量图标 + 全新金玉「甘节」iOS 应用图标
+            - CSV（UTF-8 BOM）/ JSON v2 / 文本摘要导出，Android 与 iOS 备份双向互通
+            - 已通过 Android 单元测试与 iOS Simulator XCTest 验证

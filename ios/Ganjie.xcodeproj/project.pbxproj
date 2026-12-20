@@ -1,0 +1,524 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		FA057CEAC768A7278B687F6D /* GanjieApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB7774A27DD329DABA3605E /* GanjieApp.swift */; };
+		D8E5DEBBD8B4D73FB0989C50 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20B7E90D9DBDEAB48021828A /* Models.swift */; };
+		057525F66F97673980370D74 /* GanjieDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 265BDF8B0ABE0F5BD7932572 /* GanjieDatabase.swift */; };
+		89B67F9BADEF3D5FB31AD0B1 /* PreferencesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 556FFD304F2BCE66B513471A /* PreferencesManager.swift */; };
+		F542DC1F0B0B57593529AB9F /* ExportImportManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D2B0689B55C98919566F58 /* ExportImportManager.swift */; };
+		ADB06802234F5A8FE81D57B9 /* GanjieRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AB66EA681C316B11DCFE3E6 /* GanjieRepository.swift */; };
+		D93325D8872CBCF26A3AD077 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = D233F31FF903FF4DE35FE22A /* Theme.swift */; };
+		64D5FEF9C25EA322E1FD2A81 /* GanjieStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F697548428ACE5FB6219101 /* GanjieStore.swift */; };
+		6783F9BF352DF5D658564A06 /* IconRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F645CF2B06A25BC367DAB94A /* IconRegistry.swift */; };
+		767BC9FA6A81FC5B9AF6896D /* CommonComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D1550FD1F270100E951C483 /* CommonComponents.swift */; };
+		DFA1799E2C1EBE804EED4F48 /* Charts.swift in Sources */ = {isa = PBXBuildFile; fileRef = B960576BA211AD7E2A3A2CCC /* Charts.swift */; };
+		3F3296C5F97844D76161AFCE /* LedgerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AFC37E77B3D1DBFB05882F9 /* LedgerScreen.swift */; };
+		83CE2D122E7A6F95B61D0647 /* SummaryScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28A97594B85573E71B783EC6 /* SummaryScreen.swift */; };
+		8BDBFE737850D183C919A2CE /* AccountsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADA8298D482E48A1870DD730 /* AccountsScreen.swift */; };
+		C001CF03384E2E01EA2DB735 /* QuickAddSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9339E9BF22749D8D84DBB8B9 /* QuickAddSheet.swift */; };
+		142EF1BF42F35B94E2DE2E64 /* DetailAndManageSheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2714295F4388F8CC227AB69B /* DetailAndManageSheets.swift */; };
+		EBFD2BBA12F8897BFDF4941B /* GanjieLogicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE6D83DC8F3CF9DBEC2CBDA0 /* GanjieLogicTests.swift */; };
+		2DF6C61CFC7E909507B7E63F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1522A99CA5D681AB174B9352 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B69C13592FE07B784CF8F3A1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BEB4BD04EB28A3B41C10F3FC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B1D78D471F95AD84BAB42168;
+			remoteInfo = Ganjie;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		5AB7774A27DD329DABA3605E /* GanjieApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GanjieApp.swift; sourceTree = "<group>"; };
+		20B7E90D9DBDEAB48021828A /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		265BDF8B0ABE0F5BD7932572 /* GanjieDatabase.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GanjieDatabase.swift; sourceTree = "<group>"; };
+		556FFD304F2BCE66B513471A /* PreferencesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesManager.swift; sourceTree = "<group>"; };
+		A0D2B0689B55C98919566F58 /* ExportImportManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExportImportManager.swift; sourceTree = "<group>"; };
+		9AB66EA681C316B11DCFE3E6 /* GanjieRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GanjieRepository.swift; sourceTree = "<group>"; };
+		D233F31FF903FF4DE35FE22A /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		9F697548428ACE5FB6219101 /* GanjieStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GanjieStore.swift; sourceTree = "<group>"; };
+		F645CF2B06A25BC367DAB94A /* IconRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconRegistry.swift; sourceTree = "<group>"; };
+		7D1550FD1F270100E951C483 /* CommonComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonComponents.swift; sourceTree = "<group>"; };
+		B960576BA211AD7E2A3A2CCC /* Charts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Charts.swift; sourceTree = "<group>"; };
+		7AFC37E77B3D1DBFB05882F9 /* LedgerScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LedgerScreen.swift; sourceTree = "<group>"; };
+		28A97594B85573E71B783EC6 /* SummaryScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummaryScreen.swift; sourceTree = "<group>"; };
+		ADA8298D482E48A1870DD730 /* AccountsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountsScreen.swift; sourceTree = "<group>"; };
+		9339E9BF22749D8D84DBB8B9 /* QuickAddSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuickAddSheet.swift; sourceTree = "<group>"; };
+		2714295F4388F8CC227AB69B /* DetailAndManageSheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailAndManageSheets.swift; sourceTree = "<group>"; };
+		EE6D83DC8F3CF9DBEC2CBDA0 /* GanjieLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GanjieLogicTests.swift; sourceTree = "<group>"; };
+		1522A99CA5D681AB174B9352 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4F5A2DF83106C8A389DCDCFE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		4129D21C64F96086D36AA860 /* Ganjie.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ganjie.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B30651154136C2945EFF83DC /* GanjieTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GanjieTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		BA7F85DF4C98BD1458C65CB4 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		46624FBE1249918B249F1016 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		235EF0FF422E0676EC6CFFC9 = {
+			isa = PBXGroup;
+			children = (
+				C12EFA85E39A3B8B879967CB /* Ganjie */,
+				EB48E0BBDC8E332F33901664 /* GanjieTests */,
+				65213AE42262A3E9E68FB80A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		65213AE42262A3E9E68FB80A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4129D21C64F96086D36AA860 /* Ganjie.app */,
+				B30651154136C2945EFF83DC /* GanjieTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C12EFA85E39A3B8B879967CB /* Ganjie */ = {
+			isa = PBXGroup;
+			children = (
+				5AB7774A27DD329DABA3605E /* GanjieApp.swift */,
+				BA7E75A529B8BFCC05E88551 /* Data */,
+				D8DA51CF02B72B3CB2C6A5BA /* UI */,
+				1522A99CA5D681AB174B9352 /* Assets.xcassets */,
+				4F5A2DF83106C8A389DCDCFE /* Info.plist */,
+			);
+			path = Ganjie;
+			sourceTree = "<group>";
+		};
+		BA7E75A529B8BFCC05E88551 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				11F23F37FDE4A9A9111EE551 /* Model */,
+				8FA326ABD2AC31D815D2AEEE /* Local */,
+				B1306EBBC7E152E2F0E1B12B /* Export */,
+				62C8096B2D973FE53B4BA86F /* Repository */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		11F23F37FDE4A9A9111EE551 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				20B7E90D9DBDEAB48021828A /* Models.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		8FA326ABD2AC31D815D2AEEE /* Local */ = {
+			isa = PBXGroup;
+			children = (
+				265BDF8B0ABE0F5BD7932572 /* GanjieDatabase.swift */,
+				556FFD304F2BCE66B513471A /* PreferencesManager.swift */,
+			);
+			path = Local;
+			sourceTree = "<group>";
+		};
+		B1306EBBC7E152E2F0E1B12B /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				A0D2B0689B55C98919566F58 /* ExportImportManager.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
+		62C8096B2D973FE53B4BA86F /* Repository */ = {
+			isa = PBXGroup;
+			children = (
+				9AB66EA681C316B11DCFE3E6 /* GanjieRepository.swift */,
+			);
+			path = Repository;
+			sourceTree = "<group>";
+		};
+		D8DA51CF02B72B3CB2C6A5BA /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				62783D3A9C3BEE150C8B6B1A /* Theme */,
+				32974E1D0B4836EC72F46B30 /* Store */,
+				A6F53A96378954D2103D4356 /* Components */,
+				C891ADB8C6AF0AA6AD4BD273 /* Screens */,
+				03D5C83859565BF602B248C8 /* Sheets */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		62783D3A9C3BEE150C8B6B1A /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				D233F31FF903FF4DE35FE22A /* Theme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		32974E1D0B4836EC72F46B30 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				9F697548428ACE5FB6219101 /* GanjieStore.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		A6F53A96378954D2103D4356 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				F645CF2B06A25BC367DAB94A /* IconRegistry.swift */,
+				7D1550FD1F270100E951C483 /* CommonComponents.swift */,
+				B960576BA211AD7E2A3A2CCC /* Charts.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		C891ADB8C6AF0AA6AD4BD273 /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				7AFC37E77B3D1DBFB05882F9 /* LedgerScreen.swift */,
+				28A97594B85573E71B783EC6 /* SummaryScreen.swift */,
+				ADA8298D482E48A1870DD730 /* AccountsScreen.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		03D5C83859565BF602B248C8 /* Sheets */ = {
+			isa = PBXGroup;
+			children = (
+				9339E9BF22749D8D84DBB8B9 /* QuickAddSheet.swift */,
+				2714295F4388F8CC227AB69B /* DetailAndManageSheets.swift */,
+			);
+			path = Sheets;
+			sourceTree = "<group>";
+		};
+		EB48E0BBDC8E332F33901664 /* GanjieTests */ = {
+			isa = PBXGroup;
+			children = (
+				EE6D83DC8F3CF9DBEC2CBDA0 /* GanjieLogicTests.swift */,
+			);
+			path = GanjieTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B1D78D471F95AD84BAB42168 /* Ganjie */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5C797A9DA77F2B015221CAEF /* Build configuration list for PBXNativeTarget "Ganjie" */;
+			buildPhases = (
+				EB8F34DF2E298563190ECDB4 /* Sources */,
+				BA7F85DF4C98BD1458C65CB4 /* Frameworks */,
+				CD47E02B718BF0AD6F0C4D3C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Ganjie;
+			productName = Ganjie;
+			productReference = 4129D21C64F96086D36AA860 /* Ganjie.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E68318B81907F3CDD82716AD /* GanjieTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4341781C153C79B128DE7DA5 /* Build configuration list for PBXNativeTarget "GanjieTests" */;
+			buildPhases = (
+				281C9DDFA0F67DCDB708BE7A /* Sources */,
+				46624FBE1249918B249F1016 /* Frameworks */,
+				770DA2C6D9589FA034C8A0DF /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8E4E52186C2543FE91A9F37B /* PBXTargetDependency */,
+			);
+			name = GanjieTests;
+			productName = GanjieTests;
+			productReference = B30651154136C2945EFF83DC /* GanjieTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BEB4BD04EB28A3B41C10F3FC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					B1D78D471F95AD84BAB42168 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					E68318B81907F3CDD82716AD = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = B1D78D471F95AD84BAB42168;
+					};
+				};
+			};
+			buildConfigurationList = 744B862FCE476442BFE7E26F /* Build configuration list for PBXProject "Ganjie" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = 235EF0FF422E0676EC6CFFC9;
+			productRefGroup = 65213AE42262A3E9E68FB80A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B1D78D471F95AD84BAB42168 /* Ganjie */,
+				E68318B81907F3CDD82716AD /* GanjieTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CD47E02B718BF0AD6F0C4D3C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2DF6C61CFC7E909507B7E63F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		770DA2C6D9589FA034C8A0DF /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		EB8F34DF2E298563190ECDB4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA057CEAC768A7278B687F6D /* GanjieApp.swift in Sources */,
+				D8E5DEBBD8B4D73FB0989C50 /* Models.swift in Sources */,
+				057525F66F97673980370D74 /* GanjieDatabase.swift in Sources */,
+				89B67F9BADEF3D5FB31AD0B1 /* PreferencesManager.swift in Sources */,
+				F542DC1F0B0B57593529AB9F /* ExportImportManager.swift in Sources */,
+				ADB06802234F5A8FE81D57B9 /* GanjieRepository.swift in Sources */,
+				D93325D8872CBCF26A3AD077 /* Theme.swift in Sources */,
+				64D5FEF9C25EA322E1FD2A81 /* GanjieStore.swift in Sources */,
+				6783F9BF352DF5D658564A06 /* IconRegistry.swift in Sources */,
+				767BC9FA6A81FC5B9AF6896D /* CommonComponents.swift in Sources */,
+				DFA1799E2C1EBE804EED4F48 /* Charts.swift in Sources */,
+				3F3296C5F97844D76161AFCE /* LedgerScreen.swift in Sources */,
+				83CE2D122E7A6F95B61D0647 /* SummaryScreen.swift in Sources */,
+				8BDBFE737850D183C919A2CE /* AccountsScreen.swift in Sources */,
+				C001CF03384E2E01EA2DB735 /* QuickAddSheet.swift in Sources */,
+				142EF1BF42F35B94E2DE2E64 /* DetailAndManageSheets.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		281C9DDFA0F67DCDB708BE7A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EBFD2BBA12F8897BFDF4941B /* GanjieLogicTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8E4E52186C2543FE91A9F37B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B1D78D471F95AD84BAB42168 /* Ganjie */;
+			targetProxy = B69C13592FE07B784CF8F3A1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		626F7B89FF550E9BF00D65B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		53941B1E1E332D8374D4EC97 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		01EEB62588E2EE398B280A88 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Ganjie/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lsqlite3",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ganjie.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3909D3744C9B31808D35BF1A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Ganjie/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lsqlite3",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ganjie.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		81E5FADA248549BB414634D3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ganjie.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ganjie.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Ganjie";
+			};
+			name = Debug;
+		};
+		5C44689AD53DC01FBC23DB7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ganjie.app.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Ganjie.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Ganjie";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		744B862FCE476442BFE7E26F /* Build configuration list for PBXProject "Ganjie" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				626F7B89FF550E9BF00D65B9 /* Debug */,
+				53941B1E1E332D8374D4EC97 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5C797A9DA77F2B015221CAEF /* Build configuration list for PBXNativeTarget "Ganjie" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				01EEB62588E2EE398B280A88 /* Debug */,
+				3909D3744C9B31808D35BF1A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4341781C153C79B128DE7DA5 /* Build configuration list for PBXNativeTarget "GanjieTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				81E5FADA248549BB414634D3 /* Debug */,
+				5C44689AD53DC01FBC23DB7E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BEB4BD04EB28A3B41C10F3FC /* Project object */;
+}
