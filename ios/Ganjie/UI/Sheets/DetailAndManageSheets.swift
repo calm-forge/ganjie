@@ -1437,7 +1437,7 @@ struct CategoryManagerSheetContent: View {
         if index < icons.count {
             iconPoolCell(key: icons[index], selected: selectedIcon == icons[index])
         } else {
-            Color.clear.frame(maxWidth: .infinity, height: 34)
+            Color.clear.frame(maxWidth: .infinity).frame(height: 34)
         }
     }
 
@@ -1539,7 +1539,7 @@ struct CategoryManagerSheetContent: View {
             let item = items[index]
             libraryItemButton(item: item, added: activeIds.contains(item.id))
         } else {
-            Color.clear.frame(maxWidth: .infinity, height: 1)
+            Color.clear.frame(maxWidth: .infinity).frame(height: 1)
         }
     }
 
