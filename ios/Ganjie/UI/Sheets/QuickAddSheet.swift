@@ -268,68 +268,72 @@ struct QuickAddSheetContent: View {
             ForEach(0..<rowCount, id: \.self) { r in
                 HStack(spacing: 6) {
                     ForEach(0..<4, id: \.self) { col in
-                        let idx = r * 4 + col
-                        if idx < items.count {
-                            if let cat = items[idx] {
-                                let selected = cat.id == selectedCatId
-                                Button {
-                                    onCategoryClick(cat.id)
-                                } label: {
-                                    VStack(spacing: 4) {
-                                        GanjieIcon(
-                                            name: IconRegistry.categoryIcon(cat.icon),
-                                            tint: selected ? c.accent : c.chartColor(cat.colorKey),
-                                            size: 20
-                                        )
-                                        Text(cat.name)
-                                            .font(.system(size: 12, weight: selected ? .semibold : .regular))
-                                            .foregroundColor(selected ? c.accent : c.muted)
-                                            .lineLimit(1)
-                                            .truncationMode(.tail)
-                                    }
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 8)
-                                    .padding(.horizontal, 4)
-                                    .background(selected ? c.accentSoft : Color.clear)
-                                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                            .stroke(selected ? c.accent : Color.clear, lineWidth: 1)
-                                    )
-                                }
-                                .buttonStyle(.plain)
-                            } else {
-                                // Dashed "+ 自定义" cell
-                                Button(action: onOpenCustomCategories) {
-                                    VStack(spacing: 4) {
-                                        GanjieIcon(name: UIIcon.plusSm, tint: c.muted, size: 18)
-                                        Text("自定义")
-                                            .font(.system(size: 12))
-                                            .foregroundColor(c.muted)
-                                            .lineLimit(1)
-                                    }
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 8)
-                                    .padding(.horizontal, 4)
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                            .stroke(
-                                                c.borderStrong,
-                                                style: StrokeStyle(lineWidth: 1, dash: [5, 4])
-                                            )
-                                    )
-                                    .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        } else {
-                            Color.clear
-                                .frame(maxWidth: .infinity)
-                                .frame(height: 1)
-                        }
+                        categoryGridSlot(items: items, index: r * 4 + col, selectedCatId: selectedCatId)
                     }
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func categoryGridSlot(items: [Category?], index: Int, selectedCatId: String) -> some View {
+        if index < items.count {
+            if let cat = items[index] {
+                let selected = cat.id == selectedCatId
+                Button {
+                    onCategoryClick(cat.id)
+                } label: {
+                    VStack(spacing: 4) {
+                        GanjieIcon(
+                            name: IconRegistry.categoryIcon(cat.icon),
+                            tint: selected ? c.accent : c.chartColor(cat.colorKey),
+                            size: 20
+                        )
+                        Text(cat.name)
+                            .font(.system(size: 12, weight: selected ? .semibold : .regular))
+                            .foregroundColor(selected ? c.accent : c.muted)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+                    .padding(.horizontal, 4)
+                    .background(selected ? c.accentSoft : Color.clear)
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .stroke(selected ? c.accent : Color.clear, lineWidth: 1)
+                    )
+                }
+                .buttonStyle(.plain)
+            } else {
+                // Dashed "+ 自定义" cell
+                Button(action: onOpenCustomCategories) {
+                    VStack(spacing: 4) {
+                        GanjieIcon(name: UIIcon.plusSm, tint: c.muted, size: 18)
+                        Text("自定义")
+                            .font(.system(size: 12))
+                            .foregroundColor(c.muted)
+                            .lineLimit(1)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+                    .padding(.horizontal, 4)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .stroke(
+                                c.borderStrong,
+                                style: StrokeStyle(lineWidth: 1, dash: [5, 4])
+                            )
+                    )
+                    .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+        } else {
+            Color.clear
+                .frame(maxWidth: .infinity)
+                .frame(height: 1)
         }
     }
 }
@@ -505,35 +509,13 @@ private struct DatePickerOverlayCard: View {
                 ForEach(0..<weekCount, id: \.self) { w in
                     HStack(spacing: 2) {
                         ForEach(0..<7, id: \.self) { col in
-                            let idx = w * 7 + col
-                            if idx < cells.count, let dayNum = cells[idx] {
-                                let dateStr = String(format: "%04d-%02d-%02d", ym.year, ym.month, dayNum)
-                                let isSel = dateStr == selectedDate
-                                let isToday = dateStr == todayStr
-                                Button {
-                                    onPickDate(dateStr)
-                                } label: {
-                                    TabularText(
-                                        text: "\(dayNum)",
-                                        color: isSel ? c.accentInk : (isToday ? c.accent : c.ink),
-                                        fontSize: 12,
-                                        fontWeight: (isSel || isToday) ? .semibold : .regular
-                                    )
-                                    .frame(maxWidth: .infinity)
-                                    .frame(height: weekCount > 5 ? 23 : 27)
-                                    .background(isSel ? c.accent : Color.clear)
-                                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                                    .overlay(
-                                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                            .stroke(!isSel && isToday ? c.accent : Color.clear, lineWidth: 1)
-                                    )
-                                }
-                                .buttonStyle(.plain)
-                            } else {
-                                Color.clear
-                                    .frame(maxWidth: .infinity)
-                                    .frame(height: weekCount > 5 ? 23 : 24)
-                            }
+                            calendarCell(
+                                cells: cells,
+                                index: w * 7 + col,
+                                ym: ym,
+                                todayStr: todayStr,
+                                weekCount: weekCount
+                            )
                         }
                     }
                 }
@@ -549,6 +531,44 @@ private struct DatePickerOverlayCard: View {
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .stroke(c.border, lineWidth: 1)
         )
+    }
+
+    @ViewBuilder
+    private func calendarCell(
+        cells: [Int?],
+        index: Int,
+        ym: YearMonthValue,
+        todayStr: String,
+        weekCount: Int
+    ) -> some View {
+        if index < cells.count, let dayNum = cells[index] {
+            let dateStr = String(format: "%04d-%02d-%02d", ym.year, ym.month, dayNum)
+            let isSel = dateStr == selectedDate
+            let isToday = dateStr == todayStr
+            Button {
+                onPickDate(dateStr)
+            } label: {
+                TabularText(
+                    text: "\(dayNum)",
+                    color: isSel ? c.accentInk : (isToday ? c.accent : c.ink),
+                    fontSize: 12,
+                    fontWeight: (isSel || isToday) ? .semibold : .regular
+                )
+                .frame(maxWidth: .infinity)
+                .frame(height: weekCount > 5 ? 23 : 27)
+                .background(isSel ? c.accent : Color.clear)
+                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .stroke(!isSel && isToday ? c.accent : Color.clear, lineWidth: 1)
+                )
+            }
+            .buttonStyle(.plain)
+        } else {
+            Color.clear
+                .frame(maxWidth: .infinity)
+                .frame(height: weekCount > 5 ? 23 : 24)
+        }
     }
 
     @ViewBuilder

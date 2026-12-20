@@ -1425,15 +1425,19 @@ struct CategoryManagerSheetContent: View {
             ForEach(0..<iconRows, id: \.self) { r in
                 HStack(spacing: 6) {
                     ForEach(0..<6, id: \.self) { col in
-                        let idx = r * 6 + col
-                        if idx < icons.count {
-                            iconPoolCell(key: icons[idx], selected: selectedIcon == icons[idx])
-                        } else {
-                            Color.clear.frame(maxWidth: .infinity, height: 34)
-                        }
+                        iconPoolSlot(icons: icons, index: r * 6 + col, selectedIcon: selectedIcon)
                     }
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func iconPoolSlot(icons: [String], index: Int, selectedIcon: String) -> some View {
+        if index < icons.count {
+            iconPoolCell(key: icons[index], selected: selectedIcon == icons[index])
+        } else {
+            Color.clear.frame(maxWidth: .infinity, height: 34)
         }
     }
 
@@ -1522,16 +1526,20 @@ struct CategoryManagerSheetContent: View {
             ForEach(0..<rowCount, id: \.self) { r in
                 HStack(spacing: 6) {
                     ForEach(0..<3, id: \.self) { col in
-                        let idx = r * 3 + col
-                        if idx < grp.items.count {
-                            let item = grp.items[idx]
-                            libraryItemButton(item: item, added: activeIds.contains(item.id))
-                        } else {
-                            Color.clear.frame(maxWidth: .infinity, height: 1)
-                        }
+                        librarySlot(items: grp.items, index: r * 3 + col, activeIds: activeIds)
                     }
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func librarySlot(items: [Category], index: Int, activeIds: Set<String>) -> some View {
+        if index < items.count {
+            let item = items[index]
+            libraryItemButton(item: item, added: activeIds.contains(item.id))
+        } else {
+            Color.clear.frame(maxWidth: .infinity, height: 1)
         }
     }
 
