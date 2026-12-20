@@ -1280,259 +1280,297 @@ struct CategoryManagerSheetContent: View {
 
         VStack(alignment: .leading, spacing: 16) {
             SheetHandle()
+            headerRow(cm: cm)
+            activeCategoriesSection(activeCats: activeCats)
+            createCustomSection(cm: cm)
+            librarySection(libGroups: libGroups, activeIds: activeIds)
 
-            HStack {
-                HStack(spacing: 2) {
-                    ForEach(TxType.allCases) { type in
-                        let sel = cm.type == type
-                        let label = type == .expense ? "支出类别" : "收入类别"
-                        Button {
-                            onUpdate { $0.type = type }
-                        } label: {
-                            Text(label)
-                                .font(.system(size: 12, weight: sel ? .medium : .regular))
-                                .foregroundColor(sel ? c.accentInk : c.muted)
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 5)
-                                .background(sel ? c.accent : Color.clear)
-                                .clipShape(Capsule())
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                    .padding(3)
-                    .background(c.surface2)
-                    .clipShape(Capsule())
-
-                    Spacer()
-                    closeCircleButton(action: onClose)
-                }
-
-                // Section 1: Active Categories
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Text("当前已启用（\(activeCats.count)）")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundColor(c.ink)
-                        Spacer()
-                        Text("点击 × 可精简移除")
-                            .font(.system(size: 11))
-                            .foregroundColor(c.faint)
-                    }
-
-                    FlowLayout(horizontalSpacing: 6, verticalSpacing: 6) {
-                        ForEach(activeCats, id: \.compositeKey) { cat in
-                            HStack(spacing: 5) {
-                                GanjieIcon(
-                                    name: IconRegistry.categoryIcon(cat.icon),
-                                    tint: c.chartColor(cat.colorKey),
-                                    size: 14
-                                )
-                                Text(cat.name)
-                                    .font(.system(size: 12, weight: .medium))
-                                    .foregroundColor(c.ink)
-                                if activeCats.count > 1 {
-                                    Button {
-                                        onRemoveActive(cat)
-                                    } label: {
-                                        Text("×")
-                                            .font(.system(size: 14))
-                                            .foregroundColor(c.faint)
-                                            .padding(.horizontal, 3)
-                                    }
-                                    .buttonStyle(.plain)
-                                }
-                            }
-                            .padding(.leading, 10)
-                            .padding(.trailing, 6)
-                            .padding(.vertical, 6)
-                            .background(c.surface2)
-                            .clipShape(Capsule())
-                            .overlay(Capsule().stroke(c.border, lineWidth: 1))
-                        }
-                    }
-                }
-
-                // Section 2: Create Custom Category
-                VStack(alignment: .leading, spacing: 10) {
-                    Text("新建自定义类别")
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(c.ink)
-
-                    HStack(spacing: 8) {
-                        StyledInputField(
-                            text: Binding(
-                                get: { cm.customName },
-                                set: { v in
-                                    if v.count <= 8 {
-                                        onUpdate { $0.customName = v }
-                                    }
-                                }
-                            ),
-                            placeholder: "输入名称，如：猫粮、订阅、手办",
-                            backgroundColor: c.surface
-                        )
-
-                        Button(action: onSaveCustom) {
-                            Text("添加")
-                                .font(.system(size: 12, weight: .medium))
-                                .foregroundColor(c.accentInk)
-                                .padding(.horizontal, 14)
-                                .padding(.vertical, 11)
-                                .background(c.accent)
-                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        }
-                        .buttonStyle(.plain)
-                    }
-
-                    // Icon Pool (6 columns)
-                    let icons = CategoryCatalog.customIconPool
-                    let iconRows = (icons.count + 5) / 6
-                    VStack(spacing: 6) {
-                        ForEach(0..<iconRows, id: \.self) { r in
-                            HStack(spacing: 6) {
-                                ForEach(0..<6, id: \.self) { col in
-                                    let idx = r * 6 + col
-                                    if idx < icons.count {
-                                        let key = icons[idx]
-                                        let sel = cm.selectedIcon == key
-                                        Button {
-                                            onUpdate { $0.selectedIcon = key }
-                                        } label: {
-                                            ZStack {
-                                                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                                    .fill(sel ? c.accentSoft : c.surface)
-                                                GanjieIcon(
-                                                    name: IconRegistry.categoryIcon(key),
-                                                    tint: sel ? c.accent : c.ink,
-                                                    size: 16
-                                                )
-                                            }
-                                            .frame(maxWidth: .infinity)
-                                            .frame(height: 34)
-                                            .overlay(
-                                                RoundedRectangle(cornerRadius: 10, style: .continuous)
-                                                    .stroke(sel ? c.accent : Color.clear, lineWidth: 1)
-                                            )
-                                        }
-                                        .buttonStyle(.plain)
-                                    } else {
-                                        Color.clear.frame(maxWidth: .infinity, height: 34)
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    // Color Pool
-                    HStack {
-                        Text("图标色调")
-                            .font(.system(size: 11))
-                            .foregroundColor(c.faint)
-                        Spacer()
-                        HStack(spacing: 10) {
-                            ForEach(CategoryCatalog.customColorPool, id: \.self) { ck in
-                                let sel = cm.selectedColorKey == ck
-                                Button {
-                                    onUpdate { $0.selectedColorKey = ck }
-                                } label: {
-                                    ZStack {
-                                        if sel {
-                                            Circle()
-                                                .stroke(c.ink, lineWidth: 2)
-                                                .frame(width: 22, height: 22)
-                                        }
-                                        Circle()
-                                            .fill(c.chartColor(ck))
-                                            .frame(width: sel ? 15 : 22, height: sel ? 15 : 22)
-                                    }
-                                    .frame(width: 22, height: 22)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                    }
-                }
-                .padding(14)
-                .background(c.surface2)
-                .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-
-                // Section 3: Curated Category Reference Library
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack {
-                        Text("精选参考类别库")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundColor(c.ink)
-                        Spacer()
-                        Text("轻点即可加入或取消")
-                            .font(.system(size: 11))
-                            .foregroundColor(c.faint)
-                    }
-
-                    ForEach(libGroups) { grp in
-                        VStack(alignment: .leading, spacing: 6) {
-                            Text(grp.groupName)
-                                .font(.system(size: 11))
-                                .foregroundColor(c.faint)
-
-                            let rowCount = (grp.items.count + 2) / 3
-                            ForEach(0..<rowCount, id: \.self) { r in
-                                HStack(spacing: 6) {
-                                    ForEach(0..<3, id: \.self) { col in
-                                        let idx = r * 3 + col
-                                        if idx < grp.items.count {
-                                            let item = grp.items[idx]
-                                            let added = activeIds.contains(item.id)
-                                            Button {
-                                                onToggleLibrary(item)
-                                            } label: {
-                                                HStack(spacing: 4) {
-                                                    GanjieIcon(
-                                                        name: IconRegistry.categoryIcon(item.icon),
-                                                        tint: added ? c.accent : c.chartColor(item.colorKey),
-                                                        size: 14
-                                                    )
-                                                    Text(item.name)
-                                                        .font(.system(size: 12, weight: .medium))
-                                                        .foregroundColor(added ? c.accent : c.ink)
-                                                        .lineLimit(1)
-                                                        .truncationMode(.tail)
-                                                    Spacer(minLength: 2)
-                                                    if added {
-                                                        GanjieIcon(name: UIIcon.check, tint: c.accent, size: 12)
-                                                    } else {
-                                                        Text("+")
-                                                            .font(.system(size: 13))
-                                                            .foregroundColor(c.faint)
-                                                    }
-                                                }
-                                                .padding(.horizontal, 10)
-                                                .padding(.vertical, 9)
-                                                .frame(maxWidth: .infinity)
-                                                .background(added ? c.accentSoft : c.surface2)
-                                                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                                                .overlay(
-                                                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                                                        .stroke(added ? c.accent : Color.clear, lineWidth: 1)
-                                                )
-                                            }
-                                            .buttonStyle(.plain)
-                                        } else {
-                                            Color.clear.frame(maxWidth: .infinity, height: 1)
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                if cm.returnToAddTx {
-                    PrimarySheetButton(label: "完成并返回记账", onClick: onClose)
-                }
+            if cm.returnToAddTx {
+                PrimarySheetButton(label: "完成并返回记账", onClick: onClose)
+            }
         }
         .padding(.horizontal, 20)
         .padding(.bottom, 22)
+    }
+
+    @ViewBuilder
+    private func headerRow(cm: CatManagerState) -> some View {
+        HStack {
+            HStack(spacing: 2) {
+                ForEach(TxType.allCases) { type in
+                    let sel = cm.type == type
+                    let label = type == .expense ? "支出类别" : "收入类别"
+                    Button {
+                        onUpdate { $0.type = type }
+                    } label: {
+                        Text(label)
+                            .font(.system(size: 12, weight: sel ? .medium : .regular))
+                            .foregroundColor(sel ? c.accentInk : c.muted)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 5)
+                            .background(sel ? c.accent : Color.clear)
+                            .clipShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+            .padding(3)
+            .background(c.surface2)
+            .clipShape(Capsule())
+
+            Spacer()
+            closeCircleButton(action: onClose)
+        }
+    }
+
+    @ViewBuilder
+    private func activeCategoriesSection(activeCats: [Category]) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Text("当前已启用（\(activeCats.count)）")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundColor(c.ink)
+                Spacer()
+                Text("点击 × 可精简移除")
+                    .font(.system(size: 11))
+                    .foregroundColor(c.faint)
+            }
+
+            FlowLayout(horizontalSpacing: 6, verticalSpacing: 6) {
+                ForEach(activeCats, id: \.compositeKey) { cat in
+                    activeCategoryPill(cat: cat, canRemove: activeCats.count > 1)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func activeCategoryPill(cat: Category, canRemove: Bool) -> some View {
+        HStack(spacing: 5) {
+            GanjieIcon(
+                name: IconRegistry.categoryIcon(cat.icon),
+                tint: c.chartColor(cat.colorKey),
+                size: 14
+            )
+            Text(cat.name)
+                .font(.system(size: 12, weight: .medium))
+                .foregroundColor(c.ink)
+            if canRemove {
+                Button {
+                    onRemoveActive(cat)
+                } label: {
+                    Text("×")
+                        .font(.system(size: 14))
+                        .foregroundColor(c.faint)
+                        .padding(.horizontal, 3)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(.leading, 10)
+        .padding(.trailing, 6)
+        .padding(.vertical, 6)
+        .background(c.surface2)
+        .clipShape(Capsule())
+        .overlay(Capsule().stroke(c.border, lineWidth: 1))
+    }
+
+    @ViewBuilder
+    private func createCustomSection(cm: CatManagerState) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("新建自定义类别")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundColor(c.ink)
+
+            HStack(spacing: 8) {
+                StyledInputField(
+                    text: Binding(
+                        get: { cm.customName },
+                        set: { v in
+                            if v.count <= 8 {
+                                onUpdate { $0.customName = v }
+                            }
+                        }
+                    ),
+                    placeholder: "输入名称，如：猫粮、订阅、手办",
+                    backgroundColor: c.surface
+                )
+
+                Button(action: onSaveCustom) {
+                    Text("添加")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundColor(c.accentInk)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 11)
+                        .background(c.accent)
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+                .buttonStyle(.plain)
+            }
+
+            iconPoolGrid(selectedIcon: cm.selectedIcon)
+            colorPoolRow(selectedColorKey: cm.selectedColorKey)
+        }
+        .padding(14)
+        .background(c.surface2)
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+    }
+
+    @ViewBuilder
+    private func iconPoolGrid(selectedIcon: String) -> some View {
+        let icons = CategoryCatalog.customIconPool
+        let iconRows = (icons.count + 5) / 6
+
+        VStack(spacing: 6) {
+            ForEach(0..<iconRows, id: \.self) { r in
+                HStack(spacing: 6) {
+                    ForEach(0..<6, id: \.self) { col in
+                        let idx = r * 6 + col
+                        if idx < icons.count {
+                            iconPoolCell(key: icons[idx], selected: selectedIcon == icons[idx])
+                        } else {
+                            Color.clear.frame(maxWidth: .infinity, height: 34)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func iconPoolCell(key: String, selected: Bool) -> some View {
+        Button {
+            onUpdate { $0.selectedIcon = key }
+        } label: {
+            ZStack {
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(selected ? c.accentSoft : c.surface)
+                GanjieIcon(
+                    name: IconRegistry.categoryIcon(key),
+                    tint: selected ? c.accent : c.ink,
+                    size: 16
+                )
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 34)
+            .overlay(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(selected ? c.accent : Color.clear, lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
+    }
+
+    @ViewBuilder
+    private func colorPoolRow(selectedColorKey: String) -> some View {
+        HStack {
+            Text("图标色调")
+                .font(.system(size: 11))
+                .foregroundColor(c.faint)
+            Spacer()
+            HStack(spacing: 10) {
+                ForEach(CategoryCatalog.customColorPool, id: \.self) { ck in
+                    let sel = selectedColorKey == ck
+                    Button {
+                        onUpdate { $0.selectedColorKey = ck }
+                    } label: {
+                        ZStack {
+                            if sel {
+                                Circle()
+                                    .stroke(c.ink, lineWidth: 2)
+                                    .frame(width: 22, height: 22)
+                            }
+                            Circle()
+                                .fill(c.chartColor(ck))
+                                .frame(width: sel ? 15 : 22, height: sel ? 15 : 22)
+                        }
+                        .frame(width: 22, height: 22)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func librarySection(libGroups: [CategoryLibraryGroup], activeIds: Set<String>) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("精选参考类别库")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundColor(c.ink)
+                Spacer()
+                Text("轻点即可加入或取消")
+                    .font(.system(size: 11))
+                    .foregroundColor(c.faint)
+            }
+
+            ForEach(libGroups) { grp in
+                libraryGroupView(grp: grp, activeIds: activeIds)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func libraryGroupView(grp: CategoryLibraryGroup, activeIds: Set<String>) -> some View {
+        let rowCount = (grp.items.count + 2) / 3
+        VStack(alignment: .leading, spacing: 6) {
+            Text(grp.groupName)
+                .font(.system(size: 11))
+                .foregroundColor(c.faint)
+
+            ForEach(0..<rowCount, id: \.self) { r in
+                HStack(spacing: 6) {
+                    ForEach(0..<3, id: \.self) { col in
+                        let idx = r * 3 + col
+                        if idx < grp.items.count {
+                            let item = grp.items[idx]
+                            libraryItemButton(item: item, added: activeIds.contains(item.id))
+                        } else {
+                            Color.clear.frame(maxWidth: .infinity, height: 1)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func libraryItemButton(item: Category, added: Bool) -> some View {
+        Button {
+            onToggleLibrary(item)
+        } label: {
+            HStack(spacing: 4) {
+                GanjieIcon(
+                    name: IconRegistry.categoryIcon(item.icon),
+                    tint: added ? c.accent : c.chartColor(item.colorKey),
+                    size: 14
+                )
+                Text(item.name)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundColor(added ? c.accent : c.ink)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                Spacer(minLength: 2)
+                if added {
+                    GanjieIcon(name: UIIcon.check, tint: c.accent, size: 12)
+                } else {
+                    Text("+")
+                        .font(.system(size: 13))
+                        .foregroundColor(c.faint)
+                }
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 9)
+            .frame(maxWidth: .infinity)
+            .background(added ? c.accentSoft : c.surface2)
+            .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .stroke(added ? c.accent : Color.clear, lineWidth: 1)
+            )
+        }
+        .buttonStyle(.plain)
     }
 }
 
